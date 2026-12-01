@@ -9,7 +9,7 @@ Project based on Client - Server architecture. The purpose of the prj is to deve
 
 **Durata:** 7 days  
 **Impegno stimato:** 36 ore  
-**Stack:** Node.js, Express, React, PostgreSQL, Prisma
+**Stack:** Node.js, Express, React, mySQL, Prisma
 
 ## Day 1 – Setup e database
 
