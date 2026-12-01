@@ -1,6 +1,6 @@
 <mxfile host="Electron">
   <diagram name="Pagina-1" id="fEGNXg9T6VcWDy0kahjr">
-    <mxGraphModel dx="1016" dy="611" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1224" dy="736" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -137,7 +137,7 @@
         <mxCell id="P153llccgR8mZdZnu_0o-37" parent="P153llccgR8mZdZnu_0o-33" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;" value="descrizione : String" vertex="1">
           <mxGeometry height="30" width="230" y="120" as="geometry" />
         </mxCell>
-        <mxCell id="P153llccgR8mZdZnu_0o-38" parent="P153llccgR8mZdZnu_0o-33" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;" value="quote :&amp;nbsp; Double&amp;nbsp;" vertex="1">
+        <mxCell id="P153llccgR8mZdZnu_0o-38" parent="P153llccgR8mZdZnu_0o-33" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;" value="quote :&amp;nbsp; Decimal&amp;nbsp;" vertex="1">
           <mxGeometry height="30" width="230" y="150" as="geometry" />
         </mxCell>
         <mxCell id="P153llccgR8mZdZnu_0o-39" parent="P153llccgR8mZdZnu_0o-33" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;" value="getGroupId() : String(UUID)" vertex="1">

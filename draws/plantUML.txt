@@ -1,0 +1,58 @@
+
+@startuml
+
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+class User {
+    - id: UUID
+    - name: String
+    - surname: String
+    - passwordHash: String
+}
+
+class Group {
+    - id: UUID
+    - name: String
+}
+
+class GroupMember {
+    - id: UUID
+    - userId: UUID
+    - groupId: UUID
+    - role: Role
+}
+
+class Expense {
+    - id: UUID
+    - groupId: UUID
+    - payerId: UUID
+    - description: String
+    - amount: Decimal
+    - createdAt: Date
+}
+
+enum Role {
+    ADMIN
+    MEMBER
+}
+
+User "1" -- "N" GroupMember : partecipa
+Group "1" -- "N" GroupMember : contiene
+
+Group "1" -- "N" Expense : comprende
+GroupMember "1" -- "N" Expense : sostiene
+
+note right of GroupMember
+    Vincolo:
+    Un utente può comparire
+    una sola volta nello stesso gruppo.
+end note
+
+note right of Expense
+    Il pagatore deve essere
+    un membro del gruppo
+    a cui appartiene la spesa.
+end note
+
+@enduml

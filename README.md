@@ -15,7 +15,7 @@ Project based on Client - Server architecture. The purpose of the prj is to deve
 
 - [ ] UML diagram definition 
 - [X] GitHub repo
-- [ ] Project initialization (Node.js + Express)
+- [X] Project initialization (Install Node.js + Express)
 - [ ] Database configuration
 - [ ] ORM installation anc configuration(Prisma)
 - [ ] Enviorment variable implementation and configuration (`.env`)
