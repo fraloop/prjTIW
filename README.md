@@ -9,22 +9,16 @@ Project based on Client - Server architecture. The purpose of the prj is to deve
 
 **Durata:** 7 days  
 **Impegno stimato:** 36 ore  
-**Stack:** Node.js, Express, React, mySQL, Prisma
+**Stack:** Node.js, Express, React, mySQL
 
 ## Day 1 – Setup e database
 
 - [X] UML diagram definition 
 - [X] GitHub repo
 - [X] Project initialization (Install Node.js + Express)
-- [ ] Database configuration
-- [ ] ORM installation anc configuration(Prisma)
-- [ ] Enviorment variable implementation and configuration (`.env`)
-- [ ] Prisma models:
-  - [ ] User
-  - [ ] Gruppo
-  - [ ] GroupMember
-  - [ ] Expense
-- [ ] First DB migration
+- [X] Database configuration
+- [X] Enviorment variable implementation and configuration (`.env`)
+- [ ] Creating DB tables
 - [ ] DB connection check
 
 **Obiettivo:** backend avviabile e database funzionante.
