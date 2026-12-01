@@ -7,25 +7,25 @@ Project based on Client - Server architecture. The purpose of the prj is to deve
 
 # Group Expense Manager – Roadmap
 
-**Durata:** 7 giorni  
+**Durata:** 7 days  
 **Impegno stimato:** 36 ore  
 **Stack:** Node.js, Express, React, PostgreSQL, Prisma
 
-## Giorno 1 – Setup e database
+## Day 1 – Setup e database
 
-- [ ] Definire definitivamente il diagramma UML
-- [ ] Creare repository GitHub
-- [ ] Inizializzare progetto Node.js + Express
-- [ ] Configurare PostgreSQL
-- [ ] Installare e configurare Prisma
-- [ ] Configurare variabili d'ambiente (`.env`)
-- [ ] Creare modelli Prisma:
+- [ ] UML diagram definition 
+- [X] GitHub repo
+- [ ] Project initialization (Node.js + Express)
+- [ ] Database configuration
+- [ ] ORM installation anc configuration(Prisma)
+- [ ] Enviorment variable implementation and configuration (`.env`)
+- [ ] Prisma models:
   - [ ] User
   - [ ] Gruppo
   - [ ] GroupMember
   - [ ] Expense
-- [ ] Eseguire prima migrazione database
-- [ ] Verificare connessione DB
+- [ ] First DB migration
+- [ ] DB connection check
 
 **Obiettivo:** backend avviabile e database funzionante.
 
