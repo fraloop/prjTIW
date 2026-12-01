@@ -13,7 +13,7 @@ Project based on Client - Server architecture. The purpose of the prj is to deve
 
 ## Day 1 – Setup e database
 
-- [ ] UML diagram definition 
+- [X] UML diagram definition 
 - [X] GitHub repo
 - [X] Project initialization (Install Node.js + Express)
 - [ ] Database configuration
