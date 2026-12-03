@@ -18,8 +18,8 @@ Project based on Client - Server architecture. The purpose of the prj is to deve
 - [X] Project initialization (Install Node.js + Express)
 - [X] Database configuration
 - [X] Enviorment variable implementation and configuration (`.env`)
-- [ ] Creating DB tables
-- [ ] DB connection check
+- [X] Creating DB tables
+- [X] DB connection check
 
 **Obiettivo:** backend avviabile e database funzionante.
 
