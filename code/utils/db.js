@@ -8,11 +8,6 @@ const pool = mysql.createPool({
   password: process.env.DATABASE_PASSWORD,
   database: process.env.DATABASE_NAME
 });
-async function testConnection(){
-    await pool.execute('CREATE TABLE IF NOT EXISTS `cappello` (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(255) NOT NULL) ');
-    await pool.end();
-}
 
-testConnection();
 
 module.exports = pool;
