@@ -7,7 +7,7 @@ Project based on Client - Server architecture. The purpose of the prj is to deve
 
 # Group Expense Manager – Roadmap
 
-**Durata:** 7 days  
+**Durata:** 7 working days  
 **Impegno stimato:** 36 ore  
 **Stack:** Node.js, Express, React, mySQL
 
