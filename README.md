@@ -17,26 +17,26 @@ Project based on Client - Server architecture. The purpose of the prj is to deve
 - [X] GitHub repo
 - [X] Project initialization (Install Node.js + Express)
 - [X] Database configuration
-- [X] Enviorment variable implementation and configuration (`.env`)
+- [X] Enviorment variable implementation and configuration (`.env` obv not in the git dirs)
 - [X] Creating DB tables
 - [X] DB connection check
 
-**Obiettivo:** backend avviabile e database funzionante.
+**Target:** working backend & database .
 
-## Giorno 2 – Backend: utenti e gruppi
+## Day 2 – Backend: Users & groups
 
-- [ ] Implementare CRUD utenti
-- [ ] Implementare creazione gruppo
-- [ ] Implementare recupero gruppi utente
-- [ ] Implementare recupero dettaglio gruppo
-- [ ] Implementare aggiunta membri
-- [ ] Implementare abbandono gruppo
-- [ ] Implementare gestione ruoli ADMIN / MEMBER
-- [ ] Testare endpoint con Postman o Bruno
+- [ ] CRUD users
+- [ ] Groups creation
+- [ ] User groups recovery 
+- [ ] Details group recovery
+- [ ] Members/users group adding
+- [ ] Leave groups
+- [ ] Role managing : ADMIN / MEMBER
+- [ ] Endpoints testing (Postman)
 
-**Obiettivo:** gestione completa di utenti e gruppi.
+**Obiettivo:** complete managing of users and groups.
 
-## Giorno 3 – Backend: spese
+## Giorno 3 – Backend: expenses
 
 - [ ] Implementare creazione spesa
 - [ ] Implementare recupero spese gruppo
