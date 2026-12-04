@@ -15,7 +15,7 @@ to avoid the SQL injection we have to avoid the use string parameters in queries
 
 **correct use**:
 
-    const username = req.module.username;
+    const username = req.body.username;
     pool.query("SELECT FROM users WHERE username = ? ", 
     [username]
     );
