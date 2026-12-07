@@ -7,8 +7,8 @@ async function dbInit() {
         await pool.query(`
            create table if not exists users(
              id varchar(100) primary key,
-             name varchar(100) not null,
-             surname varchar(100) not null,
+             nickname varchar(100) not null,
+             email varchar(100) unique not null,
              passwordHash varchar(255) not null
            );`
         );

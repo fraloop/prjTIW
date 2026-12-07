@@ -6,8 +6,8 @@ skinparam linetype ortho
 
 class User {
     - id: UUID
-    - name: String
-    - surname: String
+    - nickname: String
+    - email: String
     - passwordHash: String
 }
 
