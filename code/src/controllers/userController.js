@@ -16,7 +16,7 @@ module.exports = {
 
     getUserByEmail : async (req, res) => { 
         try{
-            const user = await userModel.findById(req.params.email);
+            const user = await userModel.findById(req.body.email);
             if(user){
                 res.status(200).json(user);
             } else {
