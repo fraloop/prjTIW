@@ -11,23 +11,19 @@ module.exports = {
         return rows[0];
     },
 
-    findByEmail : async(email) => {
-        const [rows] = await db.query('select * from users where email = ?', [email])
-    },
-
     findIdByEmail : async(email) => {
         const [rows] = db.query('select id from users where email = ?', [email]);
         return rows[0];
     },
 
     create : async ({nickname, email, passwordHash}) => {
-        const [result] = await db.query("insert into users (nickname, email , passwordHash) values (?, ?, ?)", [user.nickname, user.email, user.passwordHash]);
+        const [result] = await db.query("insert into users (nickname, email , passwordHash) values (?, ?, ?)", [nickname, email,passwordHash]);
         return result[0];
      },
 
      update : async ( id, {nickname, email, passwordHash} ) => {
         if(exists(id)){
-            const result = await db.query("update users set nickname = ?, email = ?, passwordHash = ? where id = ?", [ nickanme, email , passwordHash, id]);
+            const result = await db.query("update users set nickname = ?, email = ?, passwordHash = ? where id = ?", [ nickname, email , passwordHash, id]);
             return result;
         }
         throw new Error(`User with id ${id} does not exist`);
@@ -40,6 +36,7 @@ module.exports = {
 
      deleteByEmail: async (email) => {
         const result = await db.query('delete from users where email = ?', [email]);
+        return result;
      },
 
      exists : async (id) => {
