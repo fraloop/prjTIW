@@ -15,6 +15,11 @@ module.exports = {
         return result;
     },
 
+    findByName : async(name) => {
+        const [result] = await db.query("SELECT * FROM expense_groups where name = ?", [name]);
+        return result;
+    },
+
     exists : async(id) => {
         const [result] = await db.query('select * from expense_groups where id = ?', [id]);
         return result.lenght > 0;
