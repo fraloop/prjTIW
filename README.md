@@ -9,7 +9,7 @@ Project based on Client - Server architecture. The purpose of the prj is to deve
 
 **Durata:** 7 working days  
 **Impegno stimato:** 36 ore  
-**Stack:** Node.js, Express, React, mySQL
+**Stack:** Node.js, Express, React, MariaDB (no ORM)
 
 ## Day 1 – Setup e database
 
@@ -141,15 +141,13 @@ Project based on Client - Server architecture. The purpose of the prj is to deve
 |---|---|
 | Frontend | React |
 | Backend | Node.js + Express |
-| Database | PostgreSQL |
-| ORM | Prisma |
+| Database | MariaDB |
+| Database access | Raw SQL queries (senza ORM) |
 | Autenticazione | JWT |
 | Password hashing | bcrypt |
 | HTTP Client | Axios |
 | Testing API | Postman / Bruno |
 | Versionamento | Git / GitHub |
-
----
 
 ## Stima delle ore
 
