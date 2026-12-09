@@ -26,7 +26,7 @@ Project based on Client - Server architecture. The purpose of the prj is to deve
 ## Day 2 – Backend: Users & groups
 
 - [X] CRUD users
-- [ ] Groups creation
+- [X] CRUD groups
 - [ ] User groups recovery 
 - [ ] Details group recovery
 - [ ] Members/users group adding
