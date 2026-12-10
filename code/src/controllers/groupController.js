@@ -2,7 +2,9 @@ const groupModel = require("../models/groupModel");
 module.exports = {
     getGroupById : async(req,res) => {
         try{
-            const group = await groupModel.findById(req.param.id)
+            const id = req.params.id;
+            if(!Number.isInteger(id) || id <= 0){return res.status(400)}
+            const group = await groupModel.findById(id)
             if(group){ res.status(200).json(group) }
             else { res.status(404).json({message : 'group not found'})}
         }catch(err){ return res.json({message : 'error message: ' + err.message})}
@@ -10,7 +12,7 @@ module.exports = {
     //getGroupByName
     getGroupByName : async (req, res) => {
         try{
-            const name = await groupModel.findByName(req.param.name);
+            const name = await groupModel.findByName(req.params.name);
             if(!name){res.status(404).json({message : "Group not found!"})}
             return res.status(200).json(name)
         }catch(err){return res.json({message: "error message: "+ err.message})}
@@ -29,19 +31,19 @@ module.exports = {
         //updateGroup
     updateGroup : async(req,res) => {
         try{
-            const group = await groupModel.exists(req.param.id);
+            const group = await groupModel.exists(req.params.id);
             if(!group) {return res.status(404).json({message :`Group with id ${req.params.id} not found` })}
             const {name, created_by_id} = req.body
-            const updatedUser = await groupModel.update(req.param.id , {name, created_by_id})
+            const updatedUser = await groupModel.update(req.params.id , {name, created_by_id})
             return res.status(200).json(updatedUser);
         }catch(err){return res.status(500).json({message: err.message})}
     },
     //deleteGroup
     deleteGroup : async(req,res) => {
         try{
-            const group = await groupModel.exists(req.param.id);
+            const group = await groupModel.exists(req.params.id);
             if(!group) {return res.status(404).json({message : "Group not found"})}
-            await groupModel.delete(req.param.id);
+            await groupModel.delete(req.params.id);
             return res.status(200)
         }catch(err){return res.status(500).json({message : err.message})}
         }

@@ -19,3 +19,17 @@ to avoid the SQL injection we have to avoid the use string parameters in queries
     pool.query("SELECT FROM users WHERE username = ? ", 
     [username]
     );
+
+
+
+## HTTP Param:
+all the "GET" methods usually take params from the URL, so the request'll send it via req.params. the next field'll be the name of the parameter in the URL like : localhost:8080/api/list/me?id=ciao&name=ciaociao. 
+
+And so the POST methods will use the body of the request instead.
+[
+    name : "fraloop",
+    age: 22,
+] 
+this filed will be aviable using req.body."paramname"
+    example:
+        - req.body.name || req.body.age
