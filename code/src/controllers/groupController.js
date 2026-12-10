@@ -5,8 +5,8 @@ module.exports = {
             const id = req.params.id;
             if(!Number.isInteger(id) || id <= 0){return res.status(400)}
             const group = await groupModel.findById(id)
-            if(group){ res.status(200).json(group) }
-            else { res.status(404).json({message : 'group not found'})}
+            if(group[0] == null || group[0] == undefined){ res.status(404).json({error : "Not found"}) }
+            else { res.status(200).json({message : group})}
         }catch(err){ return res.json({message : 'error message: ' + err.message})}
     },
     //getGroupByName
