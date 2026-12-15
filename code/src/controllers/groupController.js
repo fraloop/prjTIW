@@ -41,12 +41,28 @@ module.exports = {
     //can exists more groups, all created by an owner, with same names.
     createGroup : async(req,res) => {
         try{
-            const name = req.body.name;
-            const created_by_id = req.body.created_by_id;
-            if(!name || !created_by_id) {return res.status(400).json({message: "Missing required fields"})}
-            const newGroup = await groupModel.create({name, created_by_id})
-            return res.status(200).json({newGroup});
-        }catch(err){return res.status(500).json({message : err.message})} 
+            if(typeof req.body.name !== "string") {return res.status(400).json({message : "Bad request"})}
+            const name = req.body.name.trim()
+            const created_by_id = Number(req.body.created_by_id);
+            if(!name || !created_by_id || created_by_id <= 0 || !Number.isInteger(created_by_id)) {return res.status(400).json({message: "Bad request, probably some required fields are missing"})}
+            //new const called as newId bc the model function (create) return the ID of the new created Group, wil lbe used for the getById function
+            const newId = await groupModel.create({name, created_by_id})
+            const newGroup = await groupModel.findById(newId)
+            if(newGroup === null){return res.status(500).json({message : "Internal server Error"})}
+            return res.status(201).json({newGroup});
+        }catch(err){
+            switch(err.code){
+                case "ER_NO_REFERENCED_ROW_2" : 
+                    return res.status(400).json({message : "Bad Request, there's non valid foreign key"})
+                case "ECONREFUSED":
+                    return res.status(500).json({message : "DB connection has been refused"}) 
+                case "ER_DUP_ENTRY":
+                    return res.status(409).json({message : "Violated Unique constraint, duplicated datas"})
+                default:
+                    console.error("Error while creating group: ", err)
+                    return res.status(500).json({message : "Internal Server Error"})} 
+            }
+
     },
         //updateGroup
     updateGroup : async(req,res) => {
