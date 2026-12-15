@@ -7,7 +7,7 @@ module.exports = {
 
     findById : async(id) => {
         const [result] = await db.query('select * from expense_groups where id = ?', [id])
-        return result[0]; 
+        return result[0] ?? null; 
     },
 
     findByOwnerId : async(created_by_id) => {
@@ -33,7 +33,7 @@ module.exports = {
 
     create : async ({name, created_by_id}) => {
         const [result] = await db.query("insert into expense_groups(name, created_by_id) values ( ?, ?)", [name,created_by_id]);
-        return result;
+        return result.insertId;
     },
 
     update : async(id, {name, created_by_id}) => {

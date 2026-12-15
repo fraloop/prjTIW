@@ -1,21 +1,41 @@
 const groupModel = require("../models/groupModel");
 module.exports = {
-    getGroupById : async(req,res) => {
+   getGroupById : async(req,res) => {
+    try{
+        const id = Number(req.params.id)
+        if(!Number.isInteger(id)||id <= 0) {return res.status(400).json({message : "Bad Requests"})}
+        const group = await groupModel.findById(id);
+        if(group == null ) {return res.status(404).json({message : "Group Not found"})}
+        return res.status(200).json({ group})
+        }catch(err){ return res.status(500).json({message : "Internal server error"})
+    }},
+
+    getAllGroups : async(req,res) => {
         try{
-            const id = req.params.id;
-            if(!Number.isInteger(id) || id <= 0){return res.status(400)}
-            const group = await groupModel.findById(id)
-            if(group[0] == null || group[0] == undefined){ res.status(404).json({error : "Not found"}) }
-            else { res.status(200).json({message : group})}
-        }catch(err){ return res.json({message : 'error message: ' + err.message})}
+            const groups = await groupModel.findAll();
+            //it uselss to check if groups.length is empty bc we'll return HTTP Status Code 200 in both cases
+            //if(groups.length === 0) {return res.status(404).json({message : "Group Not Found"})}
+            return res.status(200).json({groups})
+
+        }catch(err){return res.status(500).json({message : "Internal server Error"})}
     },
     //getGroupByName
     getGroupByName : async (req, res) => {
         try{
-            const name = await groupModel.findByName(req.params.name);
-            if(!name){res.status(404).json({message : "Group not found!"})}
-            return res.status(200).json(name)
-        }catch(err){return res.json({message: "error message: "+ err.message})}
+            const group = await groupModel.findByName(req.params.name);
+            if(group.length === 0){return res.status(404).json({message : "Group not found!"})}
+            return res.status(200).json(group)
+        }catch(err){return res.status(500).json({error: err.message})}
+    },
+
+    getGroupByOwnerId : async(req,res) => {
+        try{
+            const id = Number(req.params.id)
+            if(!Number.isInteger(id) || id <= 0) {return res.status(400).json({message : "Bad request"})}
+            const group = await groupModel.findByOwnerId(id)
+            if(group.length === 0){return res.status(404).json({message : "Group not found"})}
+            return res.status(200).json({ group })
+        }catch(err){return res.status(500).json({message : "internal server error "})}
     },
     //createGroup
     //can exists more groups, all created by an owner, with same names.
