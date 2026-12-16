@@ -45,9 +45,10 @@ module.exports = {
             const name = req.body.name.trim()
             const created_by_id = Number(req.body.created_by_id);
             if(!name || !created_by_id || created_by_id <= 0 || !Number.isInteger(created_by_id)) {return res.status(400).json({message: "Bad request, probably some required fields are missing"})}
-            //new const called as newId bc the model function (create) return the ID of the new created Group, wil lbe used for the getById function
-            const newId = await groupModel.create({name, created_by_id})
-            const newGroup = await groupModel.findById(newId)
+            //new const called as groupId bc the model function (create) return the ID of the new created Group, wil lbe used for the getById function
+            const newGroupId = await groupModel.create({name, created_by_id})
+            const newGroup = await groupModel.findById(newGroupId)
+
             if(newGroup === null){return res.status(500).json({message : "Internal server Error"})}
             return res.status(201).json({newGroup});
         }catch(err){
@@ -64,6 +65,7 @@ module.exports = {
             }
 
     },
+    
         //updateGroup
     updateGroup : async(req,res) => {
         try{

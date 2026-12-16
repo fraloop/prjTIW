@@ -54,7 +54,7 @@ async function dbInit() {
             expense_id INT NOT NULL,
             user_payer_id INT NOT NULL,
             description VARCHAR(255) NOT NULL,
-            amount DECIMAL(10, 2) NOT NULL CHECK (amount >= 0),
+            amount DECIMAL(10, 2) NOT NULL CHECK (amount > 0),
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
             FOREIGN KEY (expense_id) REFERENCES expenses(id) ON DELETE CASCADE ,
             FOREIGN KEY (user_payer_id) REFERENCES users(id))`

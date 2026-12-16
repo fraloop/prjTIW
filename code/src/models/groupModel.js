@@ -32,8 +32,23 @@ module.exports = {
     },
 
     create : async ({name, created_by_id}) => {
-        const [result] = await db.query("insert into expense_groups(name, created_by_id) values ( ?, ?)", [name,created_by_id]);
-        return result.insertId;
+        const connection = await db.getConnection()
+        try{
+            await connection.beginTransaction()
+            const [result] = await connection.query("insert into expense_groups(name, created_by_id) values ( ?, ?)", [name,created_by_id]);
+            const [result2] = await connection.query("INSERT INTO members_group(user_id, group_id, role) values ( ? , ? , 'ADMIN' )", [created_by_id, result.insertId])
+            await connection.commit();
+
+           // return {groupId : result.insertId, adminId: result2.insertId};
+           //for now there's no reason to use the meberId so I'll return only the groupId (insertId)
+           return result.insertId;
+        }catch(err){
+            await connection.rollback()
+            throw err;
+        }
+        finally{
+            connection.release();
+        }
     },
 
     update : async(id, {name, created_by_id}) => {
@@ -46,5 +61,13 @@ module.exports = {
     delete : async(id) => {
         const [result] = await db.query('delete from expense_groups where id = ? ', [id])
         return result;
+    },
+
+    //cusotom methods
+
+    isMember : async (user_id, group_id) => {
+        const [result] = await db.query(
+            "SELECT * FROM members_group WHERE user_id = ? and group_id = ?", [user_id, group_id])
+        return result.length > 0;
     }
 }
