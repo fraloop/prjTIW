@@ -18,7 +18,7 @@ module.exports = {
 
     create : async ({nickname, email, passwordHash}) => {
         const [result] = await db.query("insert into users (nickname, email , passwordHash) values (?, ?, ?)", [nickname, email,passwordHash]);
-        return result[0];
+        return result.insertId;
      },
 
      update : async ( id, {nickname, email, passwordHash} ) => {

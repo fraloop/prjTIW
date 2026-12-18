@@ -40,7 +40,7 @@ module.exports = {
             await connection.commit();
 
            // return {groupId : result.insertId, adminId: result2.insertId};
-           //for now there's no reason to use the meberId so I'll return only the groupId (insertId)
+           //for now there's no reason to use the meberId in memberController so I'll return only the groupId (insertId)
            return result.insertId;
         }catch(err){
             await connection.rollback()
