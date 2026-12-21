@@ -1,3 +1,5 @@
+const { findById } = require('../models/expenseModel.js');
+const { findAll } = require('../models/groupModel.js');
 const userModel = require('../models/userModel.js');
 
 module.exports = {
@@ -42,7 +44,7 @@ module.exports = {
     updateUser : async (req, res) => {
         try{
             const user = await userModel.findById(req.params.id);
-            if(!user){ return res.status(404).json({message: `User with id ${req.params.id} not found`}); }
+            if(!user){ return res.status(400).json({message: `User with id ${req.params.id} not found`}); }
 
             const {nickname, email, passwordHash} = req.body;
             if(!nickname || !email || !passwordHash){ return res.status(400).json({message: 'Missing required fields'})}
@@ -52,6 +54,35 @@ module.exports = {
 
         }catch(err){
             return res.status(500).json({message: err.message});
+        }
+    },
+
+    updateChangesValidator : (originalList, newList) => {
+        const updateList ={};
+        for(i = 0; i<originalList.length ; i++){
+            if(originalList[i] == newList[i]){updateList[i] = originalList[i]}
+            else{updateList[i] = newList[i]}
+        }
+        return updateList;
+        
+    },
+
+    updateUser: async(req,res) => {
+        try{
+            const userId = req.user.id;
+            if(Number.isInteger(userId) || userId <= 0){return res.status(500).json({message : "internal server error, id validation"})};
+            const user = userModel.findById(userId);
+            if(user == null ){res.status(500).json({message : "Internal server error"})}
+            const oldList = [user.nickaname, user.email, user.passwordHash]
+            const newList = [req.body.nickaname, req.body.email, req.body.passwordHash]
+            const updatedList = this.updateChangesValidator(oldList, newList);
+            const updatedId = userModel.update(userId,updatedList[0], updatedList[1],updatedList[2] )
+            const newUser = userModel.findById(updatedId)
+            if (newUser == null ) {return res.status(500).json({message : "internal server error"})}
+            return res.status(200).json({ newUser })
+
+        }catch(err){
+            return res.status(500).json({message : "Internal server error"});
         }
     },
 
