@@ -1,6 +1,7 @@
 const { findById } = require('../models/expenseModel.js');
 const { findAll } = require('../models/groupModel.js');
 const userModel = require('../models/userModel.js');
+const { updateChangesValidator }= require("../middlewares/updateChangesValidator.js")
 
 module.exports = {
     getUserById : async (req, res) => { 
@@ -57,16 +58,6 @@ module.exports = {
         }
     },
 
-    updateChangesValidator : (originalList, newList) => {
-        const updateList ={};
-        for(i = 0; i<originalList.length ; i++){
-            if(originalList[i] == newList[i]){updateList[i] = originalList[i]}
-            else{updateList[i] = newList[i]}
-        }
-        return updateList;
-        
-    },
-
     updateUser: async(req,res) => {
         try{
             const userId = req.user.id;
@@ -75,7 +66,7 @@ module.exports = {
             if(user == null ){res.status(500).json({message : "Internal server error"})}
             const oldList = [user.nickaname, user.email, user.passwordHash]
             const newList = [req.body.nickaname, req.body.email, req.body.passwordHash]
-            const updatedList = this.updateChangesValidator(oldList, newList);
+            const updatedList = updateChangesValidator(oldList, newList);
             const updatedId = userModel.update(userId,updatedList[0], updatedList[1],updatedList[2] )
             const newUser = userModel.findById(updatedId)
             if (newUser == null ) {return res.status(500).json({message : "internal server error"})}
